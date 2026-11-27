@@ -10,8 +10,17 @@ router.get('/', passport.authenticate('google', { scope: ['profile', 'email'] })
 router.get('/callback/google',
   passport.authenticate('google', { failureRedirect: '/login' }),
   function(req, res) {
-    // Successful authentication, redirect home
-    res.redirect('/');
+    // Successful authentication - redirect to frontend with token and user data
+    var token = req.user.token || req.sessionID;
+    var userData = encodeURIComponent(JSON.stringify({
+      id: req.user._id,
+      name: req.user.name,
+      email: req.user.email,
+      picture: req.user.picture
+    }));
+
+    var frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
+    res.redirect(frontendUrl + '/auth/callback?token=' + token + '&user=' + userData);
   }
 );
 
