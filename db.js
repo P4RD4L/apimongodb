@@ -1,5 +1,15 @@
 var mongoose = require('mongoose');
-mongoose.connect(process.env.MONGO_URL);
+
+// Usa MONGO_URL (Atlas) em produção ou LOCAL_MONGO_URL para desenvolvimento local
+var mongoUrl = process.env.MONGO_URL || process.env.LOCAL_MONGO_URL || 'mongodb://localhost:27017/apimongodb';
+
+try {
+    mongoose.connect(mongoUrl);
+    console.log('MongoDB conectando para ' + mongoUrl);
+} catch (err) {
+    console.error('Erro ao conectar ao MongoDB:', err.message);
+    // Não falha o servidor para permitir que as rotas funcionem sem banco quando necessário
+}
 
 var clientSchema = new mongoose.Schema({
     name: String,
