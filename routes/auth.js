@@ -3,8 +3,9 @@ var router = express.Router();
 var passport = require('passport');
 var User = require('../db').User;
 
-// Google OAuth login route
+// Google OAuth login route - supports both /api/auth/ and /api/auth/google
 router.get('/', passport.authenticate('google', { scope: ['profile', 'email'] }));
+router.get('/google', passport.authenticate('google', { scope: ['profile', 'email'] }));
 
 // Google OAuth callback route
 router.get('/callback/google',
