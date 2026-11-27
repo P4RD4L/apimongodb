@@ -21,6 +21,17 @@ app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
+
+// CORS middleware for Vercel deployment
+app.use((req, res, next) => {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  if (req.method === 'OPTIONS') {
+    return res.status(200).end();
+  }
+  next();
+});
 app.use(express.static(path.join(__dirname, 'public')));
 
 // Initialize passport
@@ -54,5 +65,14 @@ app.use(function(err, req, res, next) {
   res.status(err.status || 500);
   res.render('error');
 });
+
+// Export for Vercel Serverless Functions
+// Keep app.listen only for local development
+if (require.main === module) {
+  var port = process.env.PORT || 3000;
+  app.listen(port, function() {
+    console.log('API running on port ' + port);
+  });
+}
 
 module.exports = app;
