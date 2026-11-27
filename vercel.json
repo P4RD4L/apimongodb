@@ -4,15 +4,6 @@
       "maxDuration": 30
     }
   },
-  "routes": {
-    "/api/*": {
-      "methods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-      "origin": "*"
-    },
-    "/": {
-      "statusCode": 404
-    }
-  },
   "headers": [
     {
       "source": "/(.*)",
